@@ -44,6 +44,7 @@ const servicePreview = [
     description: "Safe, secure, and level installations for ceiling fans, TVs, lighting, and heavy art.",
     href: "/services#fixtures",
     icon: <Wrench className="h-6 w-6" aria-hidden="true" />,
+  },
 ];
 
 const whyChooseIcons = [Home, BadgeDollarSign, ShieldCheck, Hammer];

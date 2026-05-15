@@ -29,6 +29,7 @@ export function SquareBookingCard({ href, isConfigured }: SquareBookingCardProps
           className="h-full w-full border-0"
           title="Square Appointment Booking"
           loading="lazy"
+          sandbox="allow-scripts allow-same-origin allow-forms allow-popups"
         />
       </div>
     );
