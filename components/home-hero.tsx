@@ -36,9 +36,9 @@ export function HomeHero() {
           </p>
 
           <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-            <Link href="/contact" className="button-primary">
-              Get a Free Quote
-            </Link>
+            <a href="#book-appointment" className="button-primary">
+              Book an Appointment
+            </a>
             <Link href="/services" className="button-secondary">
               View Services
             </Link>

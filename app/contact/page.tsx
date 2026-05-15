@@ -4,7 +4,9 @@ import { Mail, MapPin, Phone } from "lucide-react";
 import { AnimatedSection } from "@/components/animated-section";
 import { ContactForm } from "@/components/contact-form";
 import { PageHero } from "@/components/page-hero";
+import { SquareBookingCard } from "@/components/square-booking-card";
 import { companyInfo } from "@/lib/site-data";
+import { hasSquareBookingConfig, resolveSquareBookingUrl } from "@/lib/square-booking";
 
 export const metadata: Metadata = {
   title: "Contact",
@@ -12,7 +14,12 @@ export const metadata: Metadata = {
     "Contact Quality Handyman Services for dependable handyman repairs, drywall patching, and fixture installations in Tampa Bay Florida.",
 };
 
-export default function ContactPage() {
+export default async function ContactPage() {
+  const squareBooking = await resolveSquareBookingUrl();
+  const squareBookingUrl = squareBooking.bookingUrl;
+  const squareBookingConfigured = Boolean(squareBookingUrl) || hasSquareBookingConfig();
+  const squareBookingHref = squareBookingUrl || "#contact-form";
+
   return (
     <>
       <PageHero
@@ -26,6 +33,8 @@ export default function ContactPage() {
         <div className="shell grid gap-8 lg:grid-cols-[0.92fr_1.08fr]">
           <AnimatedSection>
             <div className="space-y-6">
+              <SquareBookingCard href={squareBookingHref} isConfigured={squareBookingConfigured} />
+
               <div className="panel rounded-[30px] p-6 sm:p-8">
                 <p className="text-xs font-semibold uppercase tracking-[0.24em] text-teal-700">Service Area</p>
                 <h2 className="mt-3 text-3xl leading-tight">Serving {companyInfo.serviceArea}</h2>

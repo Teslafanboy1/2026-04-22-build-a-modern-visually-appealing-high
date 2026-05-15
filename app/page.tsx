@@ -17,6 +17,9 @@ import { ServiceCard } from "@/components/service-card";
 import { TestimonialCarousel } from "@/components/testimonial-carousel";
 import { testimonials, whyChooseUs } from "@/lib/site-data";
 
+import { hasSquareBookingConfig, resolveSquareBookingUrl } from "@/lib/square-booking";
+import { SquareBookingCard } from "@/components/square-booking-card";
+
 export const metadata: Metadata = {
   title: "Handyman Services in Tampa Bay Florida",
   description:
@@ -41,12 +44,16 @@ const servicePreview = [
     description: "Safe, secure, and level installations for ceiling fans, TVs, lighting, and heavy art.",
     href: "/services#fixtures",
     icon: <Wrench className="h-6 w-6" aria-hidden="true" />,
-  },
 ];
 
 const whyChooseIcons = [Home, BadgeDollarSign, ShieldCheck, Hammer];
 
-export default function HomePage() {
+export default async function HomePage() {
+  const squareBooking = await resolveSquareBookingUrl();
+  const squareBookingUrl = squareBooking.bookingUrl;
+  const squareBookingConfigured = Boolean(squareBookingUrl) || hasSquareBookingConfig();
+  const squareBookingHref = squareBookingUrl || "/contact#contact-form";
+
   return (
     <>
       <HomeHero />
@@ -117,6 +124,23 @@ export default function HomePage() {
         </div>
       </section>
 
+      <section id="book-appointment" className="section-space pt-0">
+        <div className="shell">
+          <AnimatedSection>
+            <SectionHeading
+              eyebrow="Book Online"
+              title="Schedule your appointment instantly"
+              description="Select a service, pick a time, and secure your spot on John's calendar directly from this page."
+            />
+          </AnimatedSection>
+          <AnimatedSection className="mt-10" delay={0.1}>
+            <div className="mx-auto max-w-4xl">
+              <SquareBookingCard href={squareBookingHref} isConfigured={squareBookingConfigured} />
+            </div>
+          </AnimatedSection>
+        </div>
+      </section>
+
       <section id="contact-cta" className="section-space pt-0">
         <div className="shell">
           <AnimatedSection>
@@ -135,9 +159,9 @@ export default function HomePage() {
                   </p>
                 </div>
                 <div className="flex flex-col gap-3 sm:flex-row">
-                  <Link href="/contact" className="button-primary bg-white text-ink hover:bg-teal-50 hover:text-ink">
-                    Contact John Today
-                  </Link>
+                  <a href="#book-appointment" className="button-primary bg-white text-ink hover:bg-teal-50 hover:text-ink">
+                    Book Now
+                  </a>
                   <Link href="/services" className="button-secondary border-white/25 bg-white/10 text-white hover:bg-white/20 hover:text-white">
                     Explore Services
                   </Link>
